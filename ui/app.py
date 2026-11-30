@@ -10,6 +10,13 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
 
 import streamlit as st
+
+# Streamlit Cloud 배포 시: Secrets에 설정한 ANTHROPIC_API_KEY를 환경변수로 반영
+try:
+    if "ANTHROPIC_API_KEY" in st.secrets and not os.environ.get("ANTHROPIC_API_KEY"):
+        os.environ["ANTHROPIC_API_KEY"] = st.secrets["ANTHROPIC_API_KEY"]
+except Exception:
+    pass  # 로컬에 secrets.toml이 없으면 .env 사용
 import pandas as pd
 import time
 import logging
